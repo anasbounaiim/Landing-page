@@ -2,11 +2,12 @@ import Image from "next/image";
 import { Navbar } from "./Navbar";
 
 const heroProducts = [
-  "/ps_1.png",
   "/ps_2.png",
-  "/ps_3.png",
-  "/ps_4.png",
-  "/ps_5.png",
+  "/ps_6.png",
+  "/ps_8.png",
+  "/ps_9.png",
+  "/ps_10.png",
+  "/ps_11.png",
 ];
 
 export function Hero() {

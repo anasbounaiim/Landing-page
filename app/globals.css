@@ -88,28 +88,28 @@ img {
 
 .hero-slide {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.92) rotate(-2deg);
-  animation: heroProductCarousel 15s infinite;
+  transform: translate(-50%, -50%) scale(0.96);
+  animation: heroProductCarousel 20s ease-in-out infinite;
 }
 
 .hero-slide:nth-child(2n) {
-  transform: translate(-50%, -50%) scale(0.92) rotate(2deg);
+  transform: translate(-50%, -50%) scale(0.96);
 }
 
 @keyframes heroProductCarousel {
   0% {
     opacity: 0;
-    transform: translate(-50%, -46%) scale(0.88) rotate(-3deg);
+    transform: translate(-50%, -50%) scale(0.96);
   }
-  6%,
-  18% {
+  10%,
+  45% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    transform: translate(-50%, -50%) scale(1);
   }
-  24%,
+  55%,
   100% {
     opacity: 0;
-    transform: translate(-50%, -54%) scale(0.96) rotate(3deg);
+    transform: translate(-50%, -50%) scale(1.03);
   }
 }
 
