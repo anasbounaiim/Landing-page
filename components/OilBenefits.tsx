@@ -1,3 +1,8 @@
+"use client";
+
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
+
 const oilBenefits = [
   {
     fr: "Nourrir sans alourdir",
@@ -49,7 +54,27 @@ const oilBenefits = [
   },
 ];
 
+const benefitSlides = [
+  oilBenefits.slice(0, 2),
+  oilBenefits.slice(2, 4),
+  oilBenefits.slice(4, 6),
+];
+
 export function OilBenefits() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const goPrevious = () => {
+    setActiveSlide((current) =>
+      current === 0 ? benefitSlides.length - 1 : current - 1,
+    );
+  };
+
+  const goNext = () => {
+    setActiveSlide((current) =>
+      current === benefitSlides.length - 1 ? 0 : current + 1,
+    );
+  };
+
   return (
     <section className="oil-benefits-bg section-logo-bg relative overflow-hidden bg-[#f7f5ee] px-6 py-18 md:px-20 md:py-24">
       <div className="grid gap-10 md:grid-cols-[0.85fr_1.15fr] md:items-start">
@@ -77,34 +102,73 @@ export function OilBenefits() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {oilBenefits.map((item) => (
-            <article
-              className="rounded-[24px] border border-sage-deep/10 bg-white/75 p-6 shadow-[0_18px_38px_rgba(38,55,47,0.07)]"
-              key={item.fr}
+        <div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {benefitSlides[activeSlide].map((item) => (
+              <article
+                className="min-h-[360px] rounded-[24px] border border-sage-deep/10 bg-white/75 p-6 shadow-[0_18px_38px_rgba(38,55,47,0.07)]"
+                key={item.fr}
+              >
+                <h3 className="text-2xl font-semibold leading-tight text-sage-deep">
+                  {item.fr}
+                </h3>
+                <p
+                  className="mt-2 font-arabic text-lg text-sage-muted"
+                  dir="rtl"
+                  lang="ar"
+                >
+                  {item.ar}
+                </p>
+                <p className="mt-5 text-sm leading-6 text-sage-deep/72">
+                  {item.copyFr}
+                </p>
+                <p
+                  className="mt-3 font-arabic text-sm leading-7 text-sage-deep/72"
+                  dir="rtl"
+                  lang="ar"
+                >
+                  {item.copyAr}
+                </p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-7 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              className="grid h-11 w-11 place-items-center rounded-full border border-sage-deep/15 bg-white/75 text-sage-deep transition hover:bg-sage-olive hover:text-white"
+              aria-label="Voir les bénéfices précédents"
+              onClick={goPrevious}
             >
-              <h3 className="text-2xl font-semibold leading-tight text-sage-deep">
-                {item.fr}
-              </h3>
-              <p
-                className="mt-2 font-arabic text-lg text-sage-muted"
-                dir="rtl"
-                lang="ar"
-              >
-                {item.ar}
-              </p>
-              <p className="mt-5 text-sm leading-6 text-sage-deep/72">
-                {item.copyFr}
-              </p>
-              <p
-                className="mt-3 font-arabic text-sm leading-7 text-sage-deep/72"
-                dir="rtl"
-                lang="ar"
-              >
-                {item.copyAr}
-              </p>
-            </article>
-          ))}
+              <ChevronLeft size={20} />
+            </button>
+
+            <div className="flex gap-2">
+              {benefitSlides.map((_, index) => (
+                <button
+                  type="button"
+                  className={`h-2 rounded-full transition-all ${
+                    activeSlide === index
+                      ? "w-10 bg-sage-olive"
+                      : "w-7 bg-sage-deep/20 hover:bg-sage-deep/35"
+                  }`}
+                  key={index}
+                  aria-label={`Aller au groupe ${index + 1}`}
+                  aria-current={activeSlide === index}
+                  onClick={() => setActiveSlide(index)}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="grid h-11 w-11 place-items-center rounded-full border border-sage-deep/15 bg-white/75 text-sage-deep transition hover:bg-sage-olive hover:text-white"
+              aria-label="Voir les bénéfices suivants"
+              onClick={goNext}
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
         </div>
       </div>
     </section>

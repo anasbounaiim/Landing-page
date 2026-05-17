@@ -25,6 +25,11 @@ export const metadata: Metadata = {
   title: "Turath | Natural skincare rituals",
   description:
     "A premium natural skincare and haircare landing page for Turath.",
+  icons: {
+    icon: "/Turath.svg",
+    shortcut: "/Turath.svg",
+    apple: "/Turath.svg",
+  },
 };
 
 export default function RootLayout({

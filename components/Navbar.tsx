@@ -26,12 +26,12 @@ export function Navbar() {
           aria-label="Turath home"
           onClick={() => setOpen(false)}
         >
-          <span className="grid h-20 w-20 place-items-center">
+          <span className="grid h-14 w-20 place-items-center">
             <Image
               src="/Turath.svg"
               alt="Turath"
-              width={64}
-              height={86}
+              width={72}
+              height={96}
               className="h-16 w-auto brightness-0 invert"
               priority
             />

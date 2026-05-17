@@ -19,15 +19,6 @@ export function Hero() {
 
       <div className="relative z-10 grid min-h-[560px] gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
         <div className="max-w-[460px] text-warm-ivory">
-          <Image
-            src="/Turath.svg"
-            alt="Turath logo"
-            width={88}
-            height={118}
-            className="mb-8 h-24 w-auto brightness-0 invert"
-            priority
-          />
-
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-warm-sand">
             Huiles de graines botaniques
           </p>
