@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page-bg: #d8d2ca;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(251, 250, 245, 0.55), transparent 28%),
+    radial-gradient(circle at 90% 28%, rgba(163, 177, 138, 0.18), transparent 25%),
+    var(--page-bg);
+  color: #26372f;
+}
+
+img {
+  max-width: 100%;
+}
+
+.brand-shell {
+  position: relative;
+}
+
+.brand-shell::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background-image: url("/Turath.svg");
+  background-repeat: repeat;
+  background-size: 280px auto;
+  background-position: 42px 120px;
+  opacity: 0.018;
+}
+
+.brand-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.section-logo-bg::before {
+  position: absolute;
+  right: -90px;
+  top: 34px;
+  z-index: 0;
+  width: 330px;
+  height: 470px;
+  pointer-events: none;
+  content: "";
+  background-image: url("/Turath.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.035;
+}
+
+.section-logo-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.oil-benefits-bg::after {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  z-index: 0;
+  width: min(46vw, 430px);
+  height: min(64vw, 600px);
+  pointer-events: none;
+  content: "";
+  background-image: url("/Turath.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  opacity: 0.095;
+  transform: translateY(-48%);
+}
+
+.hero-slide {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92) rotate(-2deg);
+  animation: heroProductCarousel 15s infinite;
+}
+
+.hero-slide:nth-child(2n) {
+  transform: translate(-50%, -50%) scale(0.92) rotate(2deg);
+}
+
+@keyframes heroProductCarousel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.88) rotate(-3deg);
+  }
+  6%,
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  24%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -54%) scale(0.96) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation: none;
+  }
+
+  .hero-slide:first-child {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
